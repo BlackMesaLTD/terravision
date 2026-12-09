@@ -291,6 +291,8 @@ terravision draw --source ./path-to-your-terraform --workspace production
 terravision draw --source ./path-to-your-terraform --varfile prod.tfvars --varfile secrets.tfvars
 ```
 
+**Override files.** TerraVision reads `override.tf` and `*_override.tf` files the way Terraform does: each block in them is merged into the block of the same type and name in the folder's other files, and the override files add no blocks of their own. If a pipeline writes module sources or other values into an override file before `terraform init`, the diagram uses those values too. An override block that matches no block prints a warning and is ignored; Terraform itself rejects such a file.
+
 ### Remote Git Repositories
 
 ```bash
